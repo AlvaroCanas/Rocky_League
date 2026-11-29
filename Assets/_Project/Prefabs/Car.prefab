@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1002}
   - component: {fileID: 1003}
   - component: {fileID: 1004}
+  - component: {fileID: 1005}
   m_Layer: 0
   m_Name: Car
   m_TagString: Untagged
@@ -96,6 +97,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: RockyLeague::RockyLeague.Car.CarController
   _settings: {fileID: 11400000, guid: 14ae2131fd95fa842ac2d32ce7eb5c6f, type: 2}
+--- !u!114 &1005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94456fce414e4a4a8ecab0150c796ee4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RockyLeague::RockyLeague.Car.CarTrail
+  _material: {fileID: 2100000, guid: 2aa96736f7c147928db111d48f4e2e09, type: 2}
+  _speedForTrail: 12
+  _speedColour: {r: 1, g: 1, b: 1, a: 0.45}
+  _boostColour: {r: 1, g: 0.55, b: 0.15, a: 0.9}
 --- !u!1 &2000
 GameObject:
   m_ObjectHideFlags: 0
