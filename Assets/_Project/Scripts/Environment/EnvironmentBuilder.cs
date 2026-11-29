@@ -23,7 +23,7 @@ namespace RockyLeague.Environment
         [SerializeField] private ArenaBuilder _arena;
         [SerializeField, Tooltip("Optional: the giant screens show its score.")]
         private ScoreKeeper _scoreKeeper;
-        [SerializeField, Tooltip("Optional: the referee whose valid goals make the crowd cheer, the screens flash and the fire jets burn.")]
+        [SerializeField, Tooltip("Optional: the referee whose valid goals make the crowd cheer, the screens flash, the fire jets burn and the goal explode.")]
         private MatchController _match;
 
         [Header("Materials")]
@@ -32,7 +32,7 @@ namespace RockyLeague.Environment
         [SerializeField, Tooltip("Glowing material for floodlights and city windows.")]
         private Material _lampMaterial;
         [SerializeField] private Material _waterMaterial;
-        [SerializeField, Tooltip("Additive particle material for the braziers and the goal flame jets.")]
+        [SerializeField, Tooltip("Transparent particle material for the fire, the goal explosion and the fireworks.")]
         private Material _fireMaterial;
 
         [Header("Amounts")]
@@ -86,6 +86,18 @@ namespace RockyLeague.Environment
             {
                 FireEffects fire = dynamic.gameObject.AddComponent<FireEffects>();
                 fire.Initialize(goals, _fireMaterial, layout, _palette.Paint(_colours.Tower));
+            }
+
+            if (_fireMaterial != null && goals != null)
+            {
+                GoalCelebrationEffects celebration = dynamic.gameObject.AddComponent<GoalCelebrationEffects>();
+                celebration.Initialize(goals, _arena, _fireMaterial, layout, _colours);
+            }
+
+            if (goals != null)
+            {
+                GoalSlowMotion slowMotion = dynamic.gameObject.AddComponent<GoalSlowMotion>();
+                slowMotion.Initialize(goals);
             }
 
             LandscapeBuilder landscape = new LandscapeBuilder(sceneryBlocks, dynamic, _palette, layout, _colours, random, _lampMaterial, _waterMaterial);

@@ -3749,6 +3749,7 @@ GameObject:
   - component: {fileID: 2000000015}
   - component: {fileID: 2000000016}
   - component: {fileID: 2000000017}
+  - component: {fileID: 2000000501}
   m_Layer: 0
   m_Name: Ball
   m_TagString: Untagged
@@ -3895,6 +3896,24 @@ MonoBehaviour:
   _friction: 0.3
   _linearDamping: 0.05
   _angularDamping: 0.1
+--- !u!114 &2000000501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 478fe28b63654b438a392188e86cde24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RockyLeague::RockyLeague.Arena.BallStyle
+  _trailMaterial: {fileID: 2100000, guid: 2aa96736f7c147928db111d48f4e2e09, type: 2}
+  _hexagonColour: {r: 0.13, g: 0.14, b: 0.17, a: 1}
+  _pentagonColour: {r: 0.92, g: 0.93, b: 0.96, a: 1}
+  _seamColour: {r: 0.2, g: 0.85, b: 1, a: 1}
+  _fullGlowSpeed: 35
+  _speedForTrail: 18
 --- !u!1 &2000000021
 GameObject:
   m_ObjectHideFlags: 0

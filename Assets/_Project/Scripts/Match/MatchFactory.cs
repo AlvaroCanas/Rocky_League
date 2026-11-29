@@ -37,6 +37,10 @@ namespace RockyLeague.Match
         [SerializeField] private AIDifficulty _normal;
         [SerializeField] private AIDifficulty _hard;
 
+        [Header("Team colours")]
+        [SerializeField] private Color _homeColour = new Color(0.16f, 0.36f, 0.85f);
+        [SerializeField] private Color _awayColour = new Color(0.95f, 0.5f, 0.1f);
+
         [Header("Scene")]
         [SerializeField] private ArenaBuilder _arena;
         [SerializeField] private Ball _ball;
@@ -75,6 +79,11 @@ namespace RockyLeague.Match
                     CarController car = isPlayer
                         ? SpawnPlayer(pose, canDrive)
                         : SpawnBot(team, slot, botDifficulty, pose, canDrive);
+
+                    if (car.TryGetComponent(out CarPaint paint))
+                    {
+                        paint.Paint(team == Team.Home ? _homeColour : _awayColour);
+                    }
 
                     _cars.Add(new MatchCar(car, team, slot, isPlayer));
                 }
